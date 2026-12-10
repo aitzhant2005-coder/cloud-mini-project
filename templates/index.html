@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тапсырмалар тізімі</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        h1 { text-align: center; color: #4a5568; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #718096; margin-bottom: 25px; }
+        form { display: flex; gap: 10px; margin-bottom: 25px; }
+        input[name="title"] {
+            flex: 1; padding: 12px 16px; border: 2px solid #e2e8f0;
+            border-radius: 8px; font-size: 1rem; outline: none;
+        }
+        input[name="title"]:focus { border-color: #667eea; }
+        button[type="submit"] {
+            padding: 12px 24px; background: #667eea; color: white;
+            border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;
+        }
+        button[type="submit"]:hover { background: #5a67d8; }
+        ul { list-style: none; }
+        li {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 16px; background: #f7fafc; border-radius: 8px;
+            margin-bottom: 10px; border-left: 4px solid #667eea;
+        }
+        .task-title { flex: 1; }
+        .task-title s { color: #a0aec0; }
+        .actions { display: flex; gap: 8px; }
+        .actions a {
+            text-decoration: none; padding: 6px 12px; border-radius: 6px;
+            font-size: 0.85rem; font-weight: 500;
+        }
+        .btn-done { background: #c6f6d5; color: #276749; }
+        .btn-delete { background: #fed7d7; color: #c53030; }
+        .empty { text-align: center; color: #a0aec0; padding: 30px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Менің тапсырмаларым</h1>
+        <p class="subtitle">Бұлтты ортада шағын веб-қосымша</p>
+        
+        <form method="post">
+            <input name="title" placeholder="Жаңа тапсырма енгізіңіз..." required>
+            <button type="submit">Қосу</button>
+        </form>
+        
+        <ul>
+            {% for task in tasks %}
+            <li>
+                <span class="task-title">
+                    {% if task.done %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}
+                </span>
+                <div class="actions">
+                    {% if not task.done %}
+                    <a href="/done/{{ loop.index0 }}" class="btn-done">Орындалды</a>
+                    {% endif %}
+                    <a href="/delete/{{ loop.index0 }}" class="btn-delete">Жою</a>
+                </div>
+            </li>
+            {% else %}
+            <li class="empty">Әзірге тапсырма жоқ. Жаңа тапсырма қосыңыз!</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
